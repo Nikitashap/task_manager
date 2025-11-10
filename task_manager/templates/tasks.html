@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мои задачи</title>
+</head>
+<body>
+  <h1>Мои задачи</h1>
+  <button onclick="logout()">Выйти</button>
+
+  <h2>Создать задачу</h2>
+  <form id="newTaskForm">
+    <input name="title" placeholder="Название"><br>
+    <input name="description" placeholder="Описание"><br>
+    <input name="deadline" type="datetime-local"><br>
+    <button>Добавить</button>
+  </form>
+
+  <hr>
+  <h2>Список задач</h2>
+  <ul id="taskList"></ul>
+
+  <script src="/static/js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TaskManager — вход</title>
+</head>
+<body>
+  <h1>Добро пожаловать</h1>
+  <h2>Вход</h2>
+  <form id="loginForm">
+    <input name="username" placeholder="Логин"><br>
+    <input name="password" type="password" placeholder="Пароль"><br>
+    <button>Войти</button>
+  </form>
+  <hr>
+  <h2>Регистрация</h2>
+  <form id="registerForm">
+    <input name="username" placeholder="Логин"><br>
+    <input name="password" type="password" placeholder="Пароль"><br>
+    <button>Зарегистрироваться</button>
+  </form>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    loginForm.onsubmit = async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(loginForm));
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+      if (res.ok) location.href = "/tasks";
+      else alert("Ошибка входа");
+    };
+
+    registerForm.onsubmit = async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(registerForm));
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+      if (res.ok) alert("Регистрация успешна!");
+      else alert("Ошибка регистрации");
+    };
+  </script>
+</body>
+</html>
